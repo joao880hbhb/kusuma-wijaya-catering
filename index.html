@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <meta name="theme-color" content="#8b1d27" />
+    <title>Kusuma Wijaya Catering</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand-row">
+          <div class="brand">
+            <div class="brand-logo">
+              <img src="image/logo.jpeg" alt="Logo Kusuma Wijaya Catering" />
+            </div>
+            <div class="brand-copy">
+              <h1>KUSUMA WIJAYA</h1>
+              <p>Catering</p>
+            </div>
+          </div>
+
+          <button
+            class="cart-button"
+            type="button"
+            aria-label="Keranjang belanja"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 7H6.2M9 20h.01M18 20h.01"
+              />
+              <circle cx="9" cy="20" r="1" />
+              <circle cx="18" cy="20" r="1" />
+            </svg>
+            <span class="cart-count" id="cart-count" hidden>0</span>
+          </button>
+        </div>
+
+        <div class="search-row">
+          <label class="search-box" for="menu-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="m16 16 4 4"></path>
+            </svg>
+            <input
+              id="menu-search"
+              type="search"
+              placeholder="Cari menu catering..."
+            />
+          </label>
+
+          <button
+            class="sort-button"
+            type="button"
+            aria-label="Urutkan menu"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M7 12h10M10 17h4"></path>
+              <circle cx="17" cy="7" r="1"></circle>
+              <circle cx="13" cy="12" r="1"></circle>
+            </svg>
+          </button>
+          <div class="sort-menu" role="menu">
+            <button
+              type="button"
+              data-sort="default"
+              class="active"
+              role="menuitem"
+            >
+              Tanpa filter
+            </button>
+            <button type="button" data-sort="highest" role="menuitem">
+              Harga termahal
+            </button>
+            <button type="button" data-sort="lowest" role="menuitem">
+              Harga termurah
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <nav class="category-scroll" aria-label="Kategori menu">
+        <button class="category active" type="button" data-category="all">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 3v7M8 3v7M12 3v7M4 7h8M8 10v10M17 3v7M14 10h6M17 10v10"
+            ></path>
+          </svg>
+          <span>Semua</span>
+        </button>
+        <button class="category" type="button" data-category="nasi">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 8 9-5 9 5-9 5-9-5Zm0 4 9 5 9-5M3 16l9 5 9-5"></path>
+          </svg>
+          <span>Nasi Box</span>
+        </button>
+        <button class="category" type="button" data-category="snack">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14c0-4-3-7-7-7S5 8 5 12Zm-2 2h18M8 17h8"></path>
+            <path d="M9 5c0-2 1-3 3-3s3 1 3 3"></path>
+          </svg>
+          <span>Snack Box</span>
+        </button>
+      </nav>
+
+      <section class="menu-list" id="menu-list" aria-live="polite"></section>
+      <button class="cart-summary-bar" id="cart-summary" type="button" hidden>
+        <span class="cart-summary-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 7H6.2M9 20h.01M18 20h.01" />
+            <circle cx="9" cy="20" r="1" />
+            <circle cx="18" cy="20" r="1" />
+          </svg>
+        </span>
+        <span class="cart-summary-label">Lihat Pesanan (<span id="cart-summary-count">0</span>)</span>
+        <span class="cart-summary-divider" aria-hidden="true"></span>
+        <strong class="cart-summary-total" id="cart-summary-total">Rp 0</strong>
+      </button>
+    </main>
+
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/62881082717519?text=Halo%20Kusuma%20Wijaya%20Catering%2C%20saya%20ingin%20bertanya%20tentang%20menu."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Hubungi Kusuma Wijaya Catering melalui WhatsApp"
+    >
+      <img src="image/wa.png" alt="" />
+    </a>
+
+    <div class="cart-sheet-backdrop" id="cart-sheet" hidden>
+      <section
+        class="cart-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-sheet-title"
+        tabindex="-1"
+      >
+        <header class="cart-sheet-header">
+          <h2 id="cart-sheet-title">Pesanan Anda</h2>
+          <button class="cart-sheet-close" type="button" aria-label="Tutup keranjang">
+            &times;
+          </button>
+        </header>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-total-row">
+          <span>Total pesanan</span>
+          <strong id="cart-sheet-total">Rp 0</strong>
+        </div>
+        <a
+          class="checkout-button is-disabled"
+          id="checkout-button"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-disabled="true"
+        >
+          Lanjutkan ke WhatsApp
+        </a>
+      </section>
+    </div>
+
+    <div class="product-sheet-backdrop" id="product-sheet" hidden>
+      <section
+        class="product-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sheet-title"
+        tabindex="-1"
+      >
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <button class="sheet-close" type="button" aria-label="Tutup detail">
+          &times;
+        </button>
+        <div class="sheet-content" id="sheet-content"></div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

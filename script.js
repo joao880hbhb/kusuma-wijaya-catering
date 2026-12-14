@@ -1,0 +1,832 @@
+const menuItems = [
+  {
+    id: "nasi-ayam-bakar-hemat",
+    name: "Nasi Ayam Bakar Hemat",
+    description: ["Nasi putih", "Ayam bakar", "Sambal dan lalapan"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 18000,
+    category: "nasi",
+    image: "image/nasibox/Nasi Ayam Bakar Hemat.jpeg",
+  },
+  {
+    id: "nasi-ayam-bakar-sambal-goreng-ati",
+    name: "Nasi Ayam Bakar Sambal Goreng Ati",
+    description: ["Nasi putih", "Ayam bakar", "Sambal goreng ati"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 28000,
+    category: "nasi",
+    image: "image/nasibox/Nasi Ayam Bakar Sambal Goreng Ati.jpeg",
+  },
+  {
+    id: "nasi-ayam-bakar-spesial",
+    name: "Nasi Ayam Bakar Spesial",
+    description: ["Nasi putih", "Ayam bakar spesial", "Sambal dan lalapan"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 25000,
+    category: "nasi",
+    image: "image/nasibox/Nasi Ayam Bakar Spesial.jpeg",
+  },
+  {
+    id: "nasi-ayam-bakar-telur",
+    name: "Nasi Ayam Bakar Telur",
+    description: ["Nasi putih", "Ayam bakar", "Telur dan sambal"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 22000,
+    category: "nasi",
+    image: "image/nasibox/Nasi Ayam Bakar Telur.jpeg",
+  },
+  {
+    id: "nasi-ayam-goreng-komplit",
+    name: "Nasi Ayam Goreng Komplit",
+    description: ["Nasi putih", "Ayam goreng", "Lalapan dan sambal"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 25000,
+    category: "nasi",
+    image: "image/nasibox/Nasi Ayam Goreng Komplit.jpeg",
+  },
+  {
+    id: "nasi-ayam-kari-spesial",
+    name: "Nasi Ayam Kari Spesial",
+    description: ["Nasi putih", "Ayam kari", "Sayur pelengkap"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 25000,
+    category: "nasi",
+    image: "image/nasibox/Nasi Ayam Kari Spesial.jpeg",
+  },
+  {
+    id: "nasi-ayam-teriyaki",
+    name: "Nasi Ayam Teriyaki",
+    description: ["Nasi putih", "Ayam teriyaki", "Sayuran"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 25000,
+    category: "nasi",
+    image: "image/nasibox/Nasi Ayam Teriyaki.jpeg",
+  },
+  {
+    id: "nasi-bumbu-ayam-kari",
+    name: "Nasi Bumbu Ayam Kari",
+    description: ["Nasi berbumbu", "Ayam kari", "Acar"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 23000,
+    category: "nasi",
+    image: "image/nasibox/Nasi Bumbu Ayam Kari.jpeg",
+  },
+  {
+    id: "nasi-sayur-asem-komplit",
+    name: "Nasi Sayur Asem Komplit",
+    description: ["Nasi putih", "Sayur asem", "Lauk dan sambal"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 25000,
+    category: "nasi",
+    image: "image/nasibox/Nasi Sayur Asem Komplit.jpeg",
+  },
+  {
+    id: "nasi-sayur-asem-pepes-pindang",
+    name: "Nasi Sayur Asem Pepes Pindang",
+    description: ["Nasi putih", "Sayur asem", "Pepes pindang"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 28000,
+    category: "nasi",
+    image: "image/nasibox/Nasi Sayur Asem Pepes Pindang.jpeg",
+  },
+  {
+    id: "nasi-ayam-kari-telur-bacem",
+    name: "Nasi ayam kari telur bacem",
+    description: ["Nasi putih", "Ayam kari", "Telur bacem"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 25000,
+    category: "nasi",
+    image: "image/nasibox/Nasi ayam kari telur bacem.png",
+  },
+  {
+    id: "nasi-ayam-lada-hitam",
+    name: "Nasi ayam lada hitam",
+    description: ["Nasi putih", "Ayam lada hitam", "Sayuran"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 28000,
+    category: "nasi",
+    image: "image/nasibox/Nasi ayam lada hitam.jpeg",
+  },
+  {
+    id: "nasi-rendang-daging-komplit",
+    name: "Nasi rendang daging komplit",
+    description: ["Nasi putih", "Rendang daging", "Sayur dan sambal"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 35000,
+    category: "nasi",
+    image: "image/nasibox/Nasi rendang daging komplit.jpeg",
+  },
+  {
+    id: "nasi-udang-krispi-lada-hitam",
+    name: "Nasi udang krispi lada hitam",
+    description: ["Nasi putih", "Udang krispi", "Saus lada hitam"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 30000,
+    category: "nasi",
+    image: "image/nasibox/Nasi udang krispi lada hitam.jpeg",
+  },
+  {
+    id: "nasi-ayam-bakar-kecap",
+    name: "nasi ayam bakar kecap",
+    description: ["Nasi putih", "Ayam bakar kecap", "Sambal dan lalapan"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 25000,
+    category: "nasi",
+    image: "image/nasibox/nasi ayam bakar kecap.jpeg",
+  },
+  {
+    id: "nasi-ayam-bakar-urap-urap",
+    name: "nasi ayam bakar urap urap",
+    description: ["Nasi putih", "Ayam bakar", "Urap sayur"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 27000,
+    category: "nasi",
+    image: "image/nasibox/nasi ayam bakar urap urap.jpeg",
+  },
+  {
+    id: "nasi-ayam-kari-udang",
+    name: "nasi ayam kari udang",
+    description: ["Nasi putih", "Ayam kari", "Udang"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 30000,
+    category: "nasi",
+    image: "image/nasibox/nasi ayam kari udang.jpeg",
+  },
+  {
+    id: "nasi-box-ayam-lapis-komplit",
+    name: "nasi box ayam lapis komplit",
+    description: ["Nasi putih", "Ayam lapis", "Sayur dan sambal"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 27000,
+    category: "nasi",
+    image: "image/nasibox/nasi box ayam lapis komplit.jpeg",
+  },
+  {
+    id: "nasi-gudeg",
+    name: "nasi gudeg",
+    description: ["Nasi putih", "Gudeg", "Krecek dan lauk"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 25000,
+    category: "nasi",
+    image: "image/nasibox/nasi gudeg.jpeg",
+  },
+  {
+    id: "nasi-ikan-bumbu-bali",
+    name: "nasi ikan bumbu bali",
+    description: ["Nasi putih", "Ikan bumbu Bali", "Sayuran"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 28000,
+    category: "nasi",
+    image: "image/nasibox/nasi ikan bumbu bali.jpeg",
+  },
+  {
+    id: "nasi-uduk-ayam-serundeng",
+    name: "nasi uduk ayam serundeng",
+    description: ["Nasi uduk", "Ayam serundeng", "Sambal dan lalapan"],
+    detail: "Daftar isi nasi box ini masih contoh dan bisa disesuaikan.",
+    price: 25000,
+    category: "nasi",
+    image: "image/nasibox/nasi uduk ayam serundeng.jpeg",
+  },
+  {
+    id: "snack-9k",
+    name: "Snack Box Rp 9.000",
+    description: ["Gethuk", "Pizza mini", "Aqua gelas"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 9000,
+    category: "snack",
+    image: "image/snackbox/snack-box-9k.jpeg",
+  },
+  {
+    id: "snack-9-7k-a",
+    name: "Snack Box Rp 9.700 (Paket A)",
+    description: ["Risoles", "Onde-Onde", "Klitik an", "Aqua gelas"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 9700,
+    category: "snack",
+    image: "image/snackbox/snack-box-9.7k.jpeg",
+  },
+  {
+    id: "snack-9-7k-b",
+    name: "Snack Box Rp 9.700 (Paket B)",
+    description: ["Risol sayur", "Kue thok", "Aqua Gelas", "Klitik an"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 9700,
+    category: "snack",
+    image: "image/snackbox/snack-box-9.7(2).jpeg",
+  },
+  {
+    id: "snack-9-7k-c",
+    name: "Snack Box Rp 9.700 (Paket C)",
+    description: ["Donat meses coklat", "Tahu bakso", "Aqua gelas"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 9700,
+    category: "snack",
+    image: "image/snackbox/snack-box-9.7(3).jpeg",
+  },
+  {
+    id: "snack-9-5k",
+    name: "Snack Box Rp 9.500",
+    description: [
+      "Risol sayur",
+      "Roti cokelat",
+      "Air mineral gelas",
+      "Klitik an",
+    ],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 9500,
+    category: "snack",
+    image: "image/snackbox/snack-box-9.5k.jpeg",
+  },
+  {
+    id: "snack-8k-a",
+    name: "Snack Box Rp 8.000",
+    description: ["Kue talam abon", "Roti selai", "Cleo gelas"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 8000,
+    category: "snack",
+    image: "image/snackbox/snack-box-8k.jpeg",
+  },
+  {
+    id: "snack-8k-b",
+    name: "Snack Box Rp 8.000 (Paket 2)",
+    description: ["Gethuk", "Roti abon", "Cleo gelas"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 8000,
+    category: "snack",
+    image: "image/snackbox/snack-box-8k(2).jpeg",
+  },
+  {
+    id: "snack-8k-c",
+    name: "Snack Box Rp 8.000 (Paket 3)",
+    description: ["Bikang warna", "Martabak telur", "Cleo gelas"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 8000,
+    category: "snack",
+    image: "image/snackbox/snack-box-8k(3).jpeg",
+  },
+  {
+    id: "snack-8-2k",
+    name: "Snack Box Rp 8.200",
+    description: ["Pastel", "Pudding buah", "Aqua gelas"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 8200,
+    category: "snack",
+    image: "image/snackbox/snack-box-8.2k.jpeg",
+  },
+  {
+    id: "snack-15k",
+    name: "Snack Box Rp 15.000",
+    description: [
+      "Risol sayur",
+      "Kue thok",
+      "Kue roll gulung",
+      "Roll abon",
+      "Aqua gelas",
+    ],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 15000,
+    category: "snack",
+    image: "image/snackbox/snack-box-15k.jpeg",
+  },
+  {
+    id: "snack-12-5k",
+    name: "Snack Box Rp 12.500",
+    description: [
+      "Gethuk",
+      "Lemper ayam",
+      "Roti abon",
+      "Klitik an",
+      "Aqua gelas",
+    ],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 12500,
+    category: "snack",
+    image: "image/snackbox/snack-box-12.5k.jpeg",
+  },
+  {
+    id: "snack-11-2k-a",
+    name: "Snack Box Rp 11.200 (Paket A)",
+    description: ["Pastel", "Bikang pandan", "Putu tegal", "Aqua gelas"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 11200,
+    category: "snack",
+    image: "image/snackbox/snack-box-11.2k.jpeg",
+  },
+  {
+    id: "snack-11-2k-b",
+    name: "Snack Box Rp 11.200 (Paket B)",
+    description: ["Pukis", "Lemper ayam", "Aqua gelas", "Onde-onde"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 11200,
+    category: "snack",
+    image: "image/snackbox/snack-box-11.2k(2).jpeg",
+  },
+  {
+    id: "snack-10k",
+    name: "Snack Box Rp 10.000",
+    description: ["Lemper ayam", "Roti cokelat", "Kacang asin", "Aqua gelas"],
+    detail:
+      "Isi snack box ini masih berupa daftar contoh dan bisa disesuaikan.",
+    price: 10000,
+    category: "snack",
+    image: "image/snackbox/snack-box-10k.jpeg",
+  },
+];
+
+const menuList = document.querySelector("#menu-list");
+const searchInput = document.querySelector("#menu-search");
+const categoryButtons = document.querySelectorAll(".category");
+const sortButton = document.querySelector(".sort-button");
+const sortMenu = document.querySelector(".sort-menu");
+const sortButtons = document.querySelectorAll(".sort-menu button");
+const cartButton = document.querySelector(".cart-button");
+const cartCount = document.querySelector("#cart-count");
+const cartSummary = document.querySelector("#cart-summary");
+const cartSummaryCount = document.querySelector("#cart-summary-count");
+const cartSummaryTotal = document.querySelector("#cart-summary-total");
+const cartSheet = document.querySelector("#cart-sheet");
+const cartItemsContainer = document.querySelector("#cart-items");
+const cartSheetTotal = document.querySelector("#cart-sheet-total");
+const cartSheetCloseButton = document.querySelector(".cart-sheet-close");
+const checkoutButton = document.querySelector("#checkout-button");
+const productSheet = document.querySelector("#product-sheet");
+const sheetContent = document.querySelector("#sheet-content");
+const sheetCloseButton = document.querySelector(".sheet-close");
+const CART_STORAGE_KEY = "kusumaWijayaCart";
+
+let activeCategory = "all";
+let activeSort = "default";
+let cart = loadCart();
+let selectedProduct = null;
+let selectedQuantity = 1;
+let lastFocusedElement = null;
+let lastCartFocusElement = null;
+
+function formatRupiah(price) {
+  return `Rp ${price.toLocaleString("id-ID")}`;
+}
+
+function getDescriptionText(item) {
+  return Array.isArray(item.description)
+    ? item.description.join(" ")
+    : item.description;
+}
+
+function renderDescription(item, className) {
+  if (Array.isArray(item.description)) {
+    const listItems = item.description
+      .map((line) => `<li>${line}</li>`)
+      .join("");
+    return `<ul class="${className} product-description-list">${listItems}</ul>`;
+  }
+  return `<p class="${className}">${item.description}</p>`;
+}
+
+function getVisibleItems() {
+  const searchTerm = searchInput.value.trim().toLowerCase();
+  let items = menuItems.filter((item) => {
+    const matchesCategory =
+      activeCategory === "all" || item.category === activeCategory;
+    const matchesSearch =
+      item.name.toLowerCase().includes(searchTerm) ||
+      getDescriptionText(item).toLowerCase().includes(searchTerm);
+    return matchesCategory && matchesSearch;
+  });
+
+  if (activeSort === "highest") {
+    items = [...items].sort((a, b) => b.price - a.price);
+  } else if (activeSort === "lowest") {
+    items = [...items].sort((a, b) => a.price - b.price);
+  }
+
+  return items;
+}
+
+function loadCart() {
+  let serializedCart;
+  try {
+    serializedCart = localStorage.getItem(CART_STORAGE_KEY);
+  } catch (error) {
+    if (error instanceof DOMException) {
+      window.alert("Browser tidak mengizinkan akses ke penyimpanan keranjang.");
+      return [];
+    }
+    throw error;
+  }
+
+  if (!serializedCart) return [];
+
+  let savedCart;
+  try {
+    savedCart = JSON.parse(serializedCart);
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      window.alert("Data keranjang tersimpan tidak dapat dibaca.");
+      return [];
+    }
+    throw error;
+  }
+
+  if (!Array.isArray(savedCart)) {
+    window.alert("Format data keranjang tersimpan tidak valid.");
+    return [];
+  }
+
+  return savedCart.reduce((validCart, entry) => {
+    const item = menuItems.find(
+      (product) => String(product.id) === String(entry.id),
+    );
+    const quantity = Number(entry.quantity);
+    if (item && Number.isSafeInteger(quantity) && quantity > 0) {
+      validCart.push({ id: String(item.id), quantity });
+    }
+    return validCart;
+  }, []);
+}
+
+function saveCart(nextCart) {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(nextCart));
+  } catch (error) {
+    if (error instanceof DOMException) {
+      window.alert("Keranjang tidak dapat disimpan di browser ini.");
+      return false;
+    }
+    throw error;
+  }
+  return true;
+}
+
+function getCartLines() {
+  return cart.map((entry) => {
+    const item = menuItems.find(
+      (product) => String(product.id) === String(entry.id),
+    );
+    return {
+      item,
+      quantity: entry.quantity,
+      total: item.price * entry.quantity,
+    };
+  });
+}
+
+function getCartTotal() {
+  return getCartLines().reduce((total, line) => total + line.total, 0);
+}
+
+function renderCartSummary() {
+  const quantity = cart.reduce((total, entry) => total + entry.quantity, 0);
+  const total = getCartTotal();
+  cartCount.textContent = quantity;
+  cartCount.hidden = quantity === 0;
+  cartSummary.hidden = quantity === 0;
+  cartSummaryCount.textContent = quantity;
+  cartSummaryTotal.textContent = formatRupiah(total);
+  document.body.classList.toggle("has-cart", quantity > 0);
+}
+
+function updateCart(nextCart) {
+  if (!saveCart(nextCart)) return;
+  cart = nextCart;
+  renderCartSummary();
+  if (!cartSheet.hidden) renderCartSheet();
+}
+
+function addToCart(productId, quantity) {
+  const normalizedId = String(productId);
+  const existing = cart.find((entry) => String(entry.id) === normalizedId);
+  const nextCart = existing
+    ? cart.map((entry) =>
+        String(entry.id) === normalizedId
+          ? { ...entry, quantity: entry.quantity + quantity }
+          : entry,
+      )
+    : [...cart, { id: normalizedId, quantity }];
+  updateCart(nextCart);
+}
+
+function setCartItemQuantity(productId, quantity) {
+  if (quantity <= 0) {
+    updateCart(cart.filter((entry) => String(entry.id) !== String(productId)));
+    return;
+  }
+
+  updateCart(
+    cart.map((entry) =>
+      String(entry.id) === String(productId) ? { ...entry, quantity } : entry,
+    ),
+  );
+}
+
+function createCheckoutUrl(lines, total) {
+  const orderDetails = lines.map(({ item, quantity, total: lineTotal }) => {
+    const contents = Array.isArray(item.description)
+      ? item.description.map((content) => `  - ${content}`).join("\n")
+      : `  Isi: ${item.description}`;
+    return [
+      `- ${item.name} x${quantity}`,
+      `  Harga satuan: ${formatRupiah(item.price)}`,
+      `  Subtotal: ${formatRupiah(lineTotal)}`,
+      contents,
+    ].join("\n");
+  });
+  const message = [
+    "Halo Kusuma Wijaya Catering, saya ingin memesan:",
+    "",
+    ...orderDetails,
+    "",
+    `Total pesanan: ${formatRupiah(total)}`,
+    "Mohon konfirmasi pesanan dan ongkir. Terima kasih.",
+  ].join("\n");
+
+  return `https://wa.me/62881082717519?text=${encodeURIComponent(message)}`;
+}
+
+function renderCartSheet() {
+  const lines = getCartLines();
+  const total = getCartTotal();
+  cartSheetTotal.textContent = formatRupiah(total);
+
+  if (lines.length === 0) {
+    cartItemsContainer.innerHTML =
+      '<p class="cart-empty">Keranjang masih kosong.</p>';
+    checkoutButton.classList.add("is-disabled");
+    checkoutButton.setAttribute("aria-disabled", "true");
+    checkoutButton.tabIndex = -1;
+    checkoutButton.href = "#";
+    return;
+  }
+
+  cartItemsContainer.innerHTML = lines
+    .map(
+      ({ item, quantity, total: lineTotal }) => `
+    <article class="cart-item">
+      <div class="cart-item-info">
+        <div class="cart-item-image">
+          ${item.image ? `<img src="${item.image}" alt="" loading="lazy" />` : ""}
+        </div>
+        <div class="cart-item-copy">
+          <h3>${item.name}</h3>
+          <p>${formatRupiah(item.price)} / item</p>
+          ${renderDescription(item, "cart-item-description")}
+        </div>
+      </div>
+      <div class="cart-item-actions">
+        <div class="cart-quantity">
+          <button type="button" data-cart-action="decrease" data-id="${item.id}" aria-label="Kurangi ${item.name}">−</button>
+          <span>${quantity}</span>
+          <button type="button" data-cart-action="increase" data-id="${item.id}" aria-label="Tambah ${item.name}">+</button>
+        </div>
+        <strong>${formatRupiah(lineTotal)}</strong>
+        <button class="cart-remove" type="button" data-cart-action="remove" data-id="${item.id}">Hapus</button>
+      </div>
+    </article>
+  `,
+    )
+    .join("");
+
+  checkoutButton.classList.remove("is-disabled");
+  checkoutButton.setAttribute("aria-disabled", "false");
+  checkoutButton.tabIndex = 0;
+  checkoutButton.href = createCheckoutUrl(lines, total);
+}
+
+function openCartSheet() {
+  lastCartFocusElement = document.activeElement;
+  renderCartSheet();
+  cartSheet.hidden = false;
+  document.body.classList.add("sheet-open");
+  cartSheetCloseButton.focus();
+}
+
+function closeCartSheet() {
+  if (cartSheet.hidden) return;
+  cartSheet.hidden = true;
+  document.body.classList.remove("sheet-open");
+  if (lastCartFocusElement instanceof HTMLElement) {
+    (lastCartFocusElement.hidden ? cartButton : lastCartFocusElement).focus();
+  }
+}
+
+function openProductSheet(item) {
+  selectedProduct = item;
+  selectedQuantity = 1;
+  lastFocusedElement = document.activeElement;
+  sheetContent.innerHTML = `
+    <div class="sheet-product${Array.isArray(item.description) ? " has-list" : ""}">
+      <div class="sheet-image">
+        ${item.image ? `<img src="${item.image}" alt="Foto ${item.name}" loading="lazy" />` : ""}
+      </div>
+      <div class="sheet-product-info">
+        <h2 id="sheet-title">${item.name}</h2>
+        ${renderDescription(item, "sheet-product-description")}
+        <strong>${formatRupiah(item.price)}</strong>
+      </div>
+    </div>
+    <div class="sheet-divider"></div>
+    <div class="sheet-quantity-row">
+      <strong class="sheet-section-title">
+        <span aria-hidden="true">♜</span> Pilih Jumlah
+      </strong>
+      <div class="quantity-control">
+        <button type="button" data-quantity="decrease" aria-label="Kurangi jumlah" disabled>−</button>
+        <output>${selectedQuantity}</output>
+        <button type="button" data-quantity="increase" aria-label="Tambah jumlah">+</button>
+      </div>
+    </div>
+    <div class="sheet-divider"></div>
+    <div class="sheet-detail">
+      <strong class="sheet-section-title">
+        <span aria-hidden="true">ⓘ</span> Detail Produk
+      </strong>
+      <p>${item.detail}</p>
+    </div>
+    <button class="sheet-add-button" type="button">
+      <span class="sheet-add-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 7H6.2M9 20h.01M18 20h.01" />
+          <circle cx="9" cy="20" r="1" />
+          <circle cx="18" cy="20" r="1" />
+        </svg>
+        Tambah ke Keranjang
+      </span>
+      <strong>${formatRupiah(item.price)}</strong>
+    </button>
+  `;
+  productSheet.hidden = false;
+  document.body.classList.add("sheet-open");
+  sheetCloseButton.focus();
+}
+
+function closeProductSheet() {
+  if (productSheet.hidden) return;
+  productSheet.hidden = true;
+  document.body.classList.remove("sheet-open");
+  selectedProduct = null;
+  if (lastFocusedElement instanceof HTMLElement) {
+    lastFocusedElement.focus();
+  }
+}
+
+function renderMenu() {
+  const items = getVisibleItems();
+
+  if (items.length === 0) {
+    menuList.innerHTML = '<div class="empty-state">Menu tidak ditemukan.</div>';
+    return;
+  }
+
+  menuList.innerHTML = items
+    .map(
+      (item) => `
+    <article class="menu-card${Array.isArray(item.description) ? " has-list" : ""}${item.name.startsWith("Snack Box Rp ") ? " has-price-title" : ""}" data-id="${item.id}" data-category="${item.category}" data-price="${item.price}" tabindex="0" aria-label="Lihat detail ${item.name}">
+      <div class="product-image">
+        ${item.image ? `<img src="${item.image}" alt="Foto ${item.name}" loading="lazy" />` : ""}
+      </div>
+      <div class="product-content">
+        <h2 class="product-title">${item.name}</h2>
+        ${renderDescription(item, "product-description")}
+        <strong class="product-price">${formatRupiah(item.price)}</strong>
+        <button class="add-button" type="button" data-id="${item.id}" aria-label="Tambah ${item.name}">+</button>
+      </div>
+    </article>
+  `,
+    )
+    .join("");
+
+  menuList.querySelectorAll(".menu-card").forEach((card) => {
+    const item = menuItems.find(
+      (product) => String(product.id) === card.dataset.id,
+    );
+    card.addEventListener("click", (event) => {
+      if (event.target.closest(".add-button")) return;
+      openProductSheet(item);
+    });
+    card.addEventListener("keydown", (event) => {
+      if (event.target !== card || (event.key !== "Enter" && event.key !== " "))
+        return;
+      event.preventDefault();
+      openProductSheet(item);
+    });
+  });
+
+  document.querySelectorAll(".add-button").forEach((button) => {
+    button.addEventListener("click", () => {
+      addToCart(button.dataset.id, 1);
+      button.textContent = "✓";
+      setTimeout(() => {
+        button.textContent = "+";
+      }, 700);
+    });
+  });
+}
+
+sheetContent.addEventListener("click", (event) => {
+  const quantityButton = event.target.closest("[data-quantity]");
+  if (quantityButton) {
+    selectedQuantity = Math.max(
+      1,
+      selectedQuantity +
+        (quantityButton.dataset.quantity === "increase" ? 1 : -1),
+    );
+    sheetContent.querySelector(".quantity-control output").textContent =
+      selectedQuantity;
+    sheetContent.querySelector('[data-quantity="decrease"]').disabled =
+      selectedQuantity === 1;
+    return;
+  }
+
+  if (event.target.closest(".sheet-add-button") && selectedProduct) {
+    addToCart(selectedProduct.id, selectedQuantity);
+    closeProductSheet();
+  }
+});
+
+cartItemsContainer.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-cart-action]");
+  if (!button) return;
+
+  const productId = button.dataset.id;
+  const entry = cart.find((item) => String(item.id) === productId);
+  if (!entry) return;
+
+  if (button.dataset.cartAction === "increase") {
+    setCartItemQuantity(productId, entry.quantity + 1);
+  } else if (button.dataset.cartAction === "decrease") {
+    setCartItemQuantity(productId, entry.quantity - 1);
+  } else if (button.dataset.cartAction === "remove") {
+    setCartItemQuantity(productId, 0);
+  }
+});
+
+sheetCloseButton.addEventListener("click", closeProductSheet);
+cartSheetCloseButton.addEventListener("click", closeCartSheet);
+cartButton.addEventListener("click", openCartSheet);
+cartSummary.addEventListener("click", openCartSheet);
+
+productSheet.addEventListener("click", (event) => {
+  if (event.target === productSheet) closeProductSheet();
+});
+
+cartSheet.addEventListener("click", (event) => {
+  if (event.target === cartSheet) closeCartSheet();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeProductSheet();
+    closeCartSheet();
+  }
+});
+
+categoryButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    categoryButtons.forEach((item) => item.classList.remove("active"));
+    button.classList.add("active");
+    activeCategory = button.dataset.category;
+    renderMenu();
+  });
+});
+
+searchInput.addEventListener("input", renderMenu);
+
+sortButton.addEventListener("click", (event) => {
+  event.stopPropagation();
+  const isOpen = sortMenu.classList.toggle("open");
+  sortButton.setAttribute("aria-expanded", String(isOpen));
+});
+
+sortButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    sortButtons.forEach((item) => item.classList.remove("active"));
+    button.classList.add("active");
+    activeSort = button.dataset.sort;
+    sortMenu.classList.remove("open");
+    sortButton.setAttribute("aria-expanded", "false");
+    renderMenu();
+  });
+});
+
+document.addEventListener("click", (event) => {
+  if (!sortMenu.contains(event.target) && !sortButton.contains(event.target)) {
+    sortMenu.classList.remove("open");
+    sortButton.setAttribute("aria-expanded", "false");
+  }
+});
+
+renderMenu();
+renderCartSummary();
