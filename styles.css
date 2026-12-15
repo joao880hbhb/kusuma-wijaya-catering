@@ -465,6 +465,8 @@ button {
 
 .menu-card.has-list {
   min-height: 134px;
+  flex-shrink: 0;
+  align-items: start;
 }
 
 .menu-card.has-list .product-image {
@@ -472,7 +474,9 @@ button {
 }
 
 .menu-card.has-list .product-content {
-  height: 118px;
+  height: auto;
+  min-height: 118px;
+  grid-template-rows: auto auto auto;
 }
 
 .menu-card.has-list .product-title {
@@ -483,6 +487,7 @@ button {
 
 .menu-card.has-list .product-description-list {
   align-self: start;
+  overflow: visible;
   font-size: 12px;
 }
 
