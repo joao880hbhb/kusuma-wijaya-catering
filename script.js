@@ -348,6 +348,7 @@ const menuItems = [
 ];
 
 const menuList = document.querySelector("#menu-list");
+const menuCards = new Map();
 const searchInput = document.querySelector("#menu-search");
 const categoryButtons = document.querySelectorAll(".category");
 const sortButton = document.querySelector(".sort-button");
@@ -375,6 +376,7 @@ let selectedProduct = null;
 let selectedQuantity = 1;
 let lastFocusedElement = null;
 let lastCartFocusElement = null;
+let emptyState;
 
 function formatRupiah(price) {
   return `Rp ${price.toLocaleString("id-ID")}`;
@@ -394,6 +396,28 @@ function renderDescription(item, className) {
     return `<ul class="${className} product-description-list">${listItems}</ul>`;
   }
   return `<p class="${className}">${item.description}</p>`;
+}
+
+function createMenuCard(item) {
+  const card = document.createElement("article");
+  card.className = `menu-card${Array.isArray(item.description) ? " has-list" : ""}${item.name.startsWith("Snack Box Rp ") ? " has-price-title" : ""}`;
+  card.dataset.id = item.id;
+  card.dataset.category = item.category;
+  card.dataset.price = item.price;
+  card.tabIndex = 0;
+  card.setAttribute("aria-label", `Lihat detail ${item.name}`);
+  card.innerHTML = `
+    <div class="product-image">
+      ${item.image ? `<img src="${item.image}" alt="Foto ${item.name}" loading="lazy" decoding="async" />` : ""}
+    </div>
+    <div class="product-content">
+      <h2 class="product-title">${item.name}</h2>
+      ${renderDescription(item, "product-description")}
+      <strong class="product-price">${formatRupiah(item.price)}</strong>
+      <button class="add-button" type="button" data-id="${item.id}" aria-label="Tambah ${item.name}">+</button>
+    </div>
+  `;
+  return card;
 }
 
 function getVisibleItems() {
@@ -577,7 +601,7 @@ function renderCartSheet() {
     <article class="cart-item">
       <div class="cart-item-info">
         <div class="cart-item-image">
-          ${item.image ? `<img src="${item.image}" alt="" loading="lazy" />` : ""}
+          ${item.image ? `<img src="${item.image}" alt="" loading="lazy" decoding="async" />` : ""}
         </div>
         <div class="cart-item-copy">
           <h3>${item.name}</h3>
@@ -629,7 +653,7 @@ function openProductSheet(item) {
   sheetContent.innerHTML = `
     <div class="sheet-product${Array.isArray(item.description) ? " has-list" : ""}">
       <div class="sheet-image">
-        ${item.image ? `<img src="${item.image}" alt="Foto ${item.name}" loading="lazy" />` : ""}
+        ${item.image ? `<img src="${item.image}" alt="Foto ${item.name}" loading="lazy" decoding="async" />` : ""}
       </div>
       <div class="sheet-product-info">
         <h2 id="sheet-title">${item.name}</h2>
@@ -683,57 +707,83 @@ function closeProductSheet() {
 }
 
 function renderMenu() {
-  const items = getVisibleItems();
+  if (menuCards.size === 0) {
+    const cards = menuItems.map((item) => {
+      const card = createMenuCard(item);
+      menuCards.set(String(item.id), card);
+      return card;
+    });
+    emptyState = document.createElement("div");
+    emptyState.className = "empty-state hidden";
+    emptyState.textContent = "Menu tidak ditemukan.";
+    menuList.append(...cards, emptyState);
+  }
 
-  if (items.length === 0) {
-    menuList.innerHTML = '<div class="empty-state">Menu tidak ditemukan.</div>';
+  const items = getVisibleItems();
+  const visibleIds = new Set(items.map((item) => String(item.id)));
+
+  menuCards.forEach((card, id) => {
+    card.classList.toggle("hidden", !visibleIds.has(id));
+  });
+  emptyState.classList.toggle("hidden", items.length > 0);
+
+  if (items.length === 0) return;
+
+  const currentOrder = Array.from(
+    menuList.querySelectorAll(".menu-card:not(.hidden)"),
+    (card) => card.dataset.id,
+  );
+  const nextOrder = items.map((item) => String(item.id));
+  const orderChanged = nextOrder.some(
+    (id, index) => id !== currentOrder[index],
+  );
+
+  if (orderChanged) {
+    items.forEach((item) => {
+      menuList.append(menuCards.get(String(item.id)));
+    });
+  }
+
+}
+
+menuList.addEventListener("click", (event) => {
+  if (!(event.target instanceof Element)) return;
+
+  const addButton = event.target.closest(".add-button");
+  if (addButton) {
+    addToCart(addButton.dataset.id, 1);
+    addButton.textContent = "✓";
+    setTimeout(() => {
+      addButton.textContent = "+";
+    }, 700);
     return;
   }
 
-  menuList.innerHTML = items
-    .map(
-      (item) => `
-    <article class="menu-card${Array.isArray(item.description) ? " has-list" : ""}${item.name.startsWith("Snack Box Rp ") ? " has-price-title" : ""}" data-id="${item.id}" data-category="${item.category}" data-price="${item.price}" tabindex="0" aria-label="Lihat detail ${item.name}">
-      <div class="product-image">
-        ${item.image ? `<img src="${item.image}" alt="Foto ${item.name}" loading="lazy" />` : ""}
-      </div>
-      <div class="product-content">
-        <h2 class="product-title">${item.name}</h2>
-        ${renderDescription(item, "product-description")}
-        <strong class="product-price">${formatRupiah(item.price)}</strong>
-        <button class="add-button" type="button" data-id="${item.id}" aria-label="Tambah ${item.name}">+</button>
-      </div>
-    </article>
-  `,
-    )
-    .join("");
+  const card = event.target.closest(".menu-card");
+  if (!card || card.classList.contains("hidden")) return;
+  const item = menuItems.find(
+    (product) => String(product.id) === card.dataset.id,
+  );
+  if (item) openProductSheet(item);
+});
 
-  menuList.querySelectorAll(".menu-card").forEach((card) => {
-    const item = menuItems.find(
-      (product) => String(product.id) === card.dataset.id,
-    );
-    card.addEventListener("click", (event) => {
-      if (event.target.closest(".add-button")) return;
-      openProductSheet(item);
-    });
-    card.addEventListener("keydown", (event) => {
-      if (event.target !== card || (event.key !== "Enter" && event.key !== " "))
-        return;
-      event.preventDefault();
-      openProductSheet(item);
-    });
-  });
+menuList.addEventListener("keydown", (event) => {
+  if (
+    !(event.target instanceof Element) ||
+    event.target !== event.target.closest(".menu-card") ||
+    (event.key !== "Enter" && event.key !== " ")
+  ) {
+    return;
+  }
 
-  document.querySelectorAll(".add-button").forEach((button) => {
-    button.addEventListener("click", () => {
-      addToCart(button.dataset.id, 1);
-      button.textContent = "✓";
-      setTimeout(() => {
-        button.textContent = "+";
-      }, 700);
-    });
-  });
-}
+  const card = event.target;
+  if (card.classList.contains("hidden")) return;
+  event.preventDefault();
+  const item = menuItems.find(
+    (product) => String(product.id) === card.dataset.id,
+  );
+  if (item) openProductSheet(item);
+});
 
 sheetContent.addEventListener("click", (event) => {
   const quantityButton = event.target.closest("[data-quantity]");

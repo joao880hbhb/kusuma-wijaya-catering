@@ -532,6 +532,10 @@ button {
   text-align: center;
 }
 
+.empty-state.hidden {
+  display: none;
+}
+
 .cart-summary-bar {
   position: absolute;
   z-index: 40;
